@@ -145,6 +145,7 @@
     "@mcp-abap-adt/interfaces": "^7.2.0",
     "@mcp-abap-adt/logger": "^0.1.4",
     "@modelcontextprotocol/sdk": "^1.29.0",
+    "abap-adt-api": "^8.4.0",
     "axios": "^1.14.0",
     "fast-xml-parser": "^5.5.10",
     "js-yaml": "^4.1.1",
