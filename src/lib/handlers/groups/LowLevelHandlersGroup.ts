@@ -9,12 +9,6 @@ import type { HandlerEntry } from '../interfaces.js';
 // import { handleLockObject } from "../../../handlers/common/low/handleLockObject";
 // import { handleUnlockObject } from "../../../handlers/common/low/handleUnlockObject";
 
-// ATC handlers (ported from mario-andreschak/mcp-abap-abap-adt-api).
-// Use raw abap-adt-api ADTClient because fr0ster's own AdtClient wrapper
-// does not yet expose createAtcRun / atcWorklists / atcCheckVariant.
-import { handleCreateAtcRun } from '../../../handlers/atc/low/handleCreateAtcRun';
-import { handleGetAtcCheckVariant } from '../../../handlers/atc/low/handleGetAtcCheckVariant';
-import { handleGetAtcWorklist } from '../../../handlers/atc/low/handleGetAtcWorklist';
 import { handleActivateBehaviorDefinition } from '../../../handlers/behavior_definition/low/handleActivateBehaviorDefinition';
 // Import low-level handlers - BehaviorDefinition
 import { handleCheckBehaviorDefinition } from '../../../handlers/behavior_definition/low/handleCheckBehaviorDefinition';
@@ -153,10 +147,6 @@ import { handleValidateView } from '../../../handlers/view/low/handleValidateVie
 // import { TOOL_DEFINITION as LockObject_Tool } from "../../../handlers/common/low/handleLockObject";
 // import { TOOL_DEFINITION as UnlockObject_Tool } from "../../../handlers/common/low/handleUnlockObject";
 
-// ATC tool definitions
-import { TOOL_DEFINITION as CreateAtcRun_Tool } from '../../../handlers/atc/low/handleCreateAtcRun';
-import { TOOL_DEFINITION as GetAtcCheckVariant_Tool } from '../../../handlers/atc/low/handleGetAtcCheckVariant';
-import { TOOL_DEFINITION as GetAtcWorklist_Tool } from '../../../handlers/atc/low/handleGetAtcWorklist';
 import { TOOL_DEFINITION as ActivateBehaviorDefinition_Tool } from '../../../handlers/behavior_definition/low/handleActivateBehaviorDefinition';
 // Import TOOL_DEFINITION from behavior_definition low handlers
 import { TOOL_DEFINITION as CheckBehaviorDefinition_Tool } from '../../../handlers/behavior_definition/low/handleCheckBehaviorDefinition';
@@ -727,25 +717,6 @@ export class LowLevelHandlersGroup extends BaseHandlerGroup {
         toolDefinition: GetClassUnitTestResult_Tool,
         handler: (args: any) => {
           return handleGetClassUnitTestResult(this.context, args);
-        },
-      },
-      // ATC low-level handlers (raw abap-adt-api passthrough)
-      {
-        toolDefinition: CreateAtcRun_Tool,
-        handler: (args: any) => {
-          return handleCreateAtcRun(this.context, args);
-        },
-      },
-      {
-        toolDefinition: GetAtcWorklist_Tool,
-        handler: (args: any) => {
-          return handleGetAtcWorklist(this.context, args);
-        },
-      },
-      {
-        toolDefinition: GetAtcCheckVariant_Tool,
-        handler: (args: any) => {
-          return handleGetAtcCheckVariant(this.context, args);
         },
       },
       // Program low-level handlers
