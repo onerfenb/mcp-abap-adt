@@ -1,3 +1,19 @@
+// ATC handlers (ported from mario-andreschak/mcp-abap-abap-adt-api).
+// Registered in the readonly group because ATC operations are
+// effectively read: variant config inspection, run trigger, worklist
+// fetch. None mutate persistent objects.
+import {
+  TOOL_DEFINITION as CreateAtcRun_Tool,
+  handleCreateAtcRun,
+} from '../../../handlers/atc/readonly/handleCreateAtcRun';
+import {
+  TOOL_DEFINITION as GetAtcCheckVariant_Tool,
+  handleGetAtcCheckVariant,
+} from '../../../handlers/atc/readonly/handleGetAtcCheckVariant';
+import {
+  TOOL_DEFINITION as GetAtcWorklist_Tool,
+  handleGetAtcWorklist,
+} from '../../../handlers/atc/readonly/handleGetAtcWorklist';
 import {
   handleReadBehaviorDefinition,
   TOOL_DEFINITION as ReadBehaviorDefinition_Tool,
@@ -252,6 +268,19 @@ export class ReadOnlyHandlersGroup extends BaseHandlerGroup {
       {
         toolDefinition: ReadServiceBinding_Tool,
         handler: (args: any) => handleReadServiceBinding(this.context, args),
+      },
+      // ATC handlers — runtime ATC variant runs against a single object.
+      {
+        toolDefinition: CreateAtcRun_Tool,
+        handler: (args: any) => handleCreateAtcRun(this.context, args),
+      },
+      {
+        toolDefinition: GetAtcWorklist_Tool,
+        handler: (args: any) => handleGetAtcWorklist(this.context, args),
+      },
+      {
+        toolDefinition: GetAtcCheckVariant_Tool,
+        handler: (args: any) => handleGetAtcCheckVariant(this.context, args),
       },
     ];
   }
